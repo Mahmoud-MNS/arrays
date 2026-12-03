@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d19">
+  <title>مختبر المصفوفات | C++</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="wrap top" id="start" tabindex="-1">
+    <div class="brand">
+      <span class="brand-icon" dir="ltr" aria-hidden="true">[ ]</span>
+      <span>مختبر المصفوفات <bdi dir="ltr">C++</bdi></span>
+    </div>
+    <a class="action secondary" href="#practice">الأسئلة</a>
+  </header>
+
+  <main class="wrap">
+    <section class="opening" aria-labelledby="title">
+      <div>
+        <h1 id="title">ما هي الـ <bdi dir="ltr">Array</bdi>؟</h1>
+        <p class="lead">
+          الـ <bdi dir="ltr">Array</bdi> أو المصفوفة هي مجموعة خانات مرتبة تحت اسم واحد
+          ، عدد الخانات ثابت وكل القيم فيها من نفس النوع
+        </p>
+      </div>
+
+      <div class="array-art" dir="ltr" aria-hidden="true">
+        <span>[</span>
+        <div class="art-slots"><i></i><i></i><i></i></div>
+        <span>]</span>
+      </div>
+    </section>
+
+    <section class="purpose" aria-labelledby="purpose-title">
+      <h2 id="purpose-title">الهدف من استخدام الـ <bdi dir="ltr">Array</bdi></h2>
+      <p>بنستخدمها عشان نجمع قيم إلها علاقة ببعض ، ونقدر نوصل لأي خانة من رقمها أو نمر عكل الخانات بحلقة وحدة</p>
+    </section>
+
+    <section class="chapter" id="declaration">
+      <h2>طريقة تعريف الـ <bdi dir="ltr">Array</bdi></h2>
+      <p>اكتب نوع القيم ، بعده اسم الأراي ، وبعدين حط عدد الخانات بين الأقواس المربعة</p>
+
+      <div class="terminal">
+        <div class="terminal-bar" dir="ltr">main.cpp</div>
+        <pre dir="ltr"><code><span class="type">int</span> <span class="name">marks</span>[<span class="size">5</span>];</code></pre>
+      </div>
+
+      <dl class="parts">
+        <div><dt class="type" dir="ltr">int</dt><dd>نوع القيم ، هون أعداد صحيحة</dd></div>
+        <div><dt class="name" dir="ltr">marks</dt><dd>اسم الأراي</dd></div>
+        <div><dt class="size" dir="ltr">5</dt><dd>عدد الخانات</dd></div>
+      </dl>
+
+      <p class="callout">لو عرّفتها هيك جوّا الدالة لازم تعطي الخانات قيم قبل ما تقراها</p>
+    </section>
+
+    <section class="chapter" id="initialization">
+      <h2>كيف نعطي الخانات قيم من البداية؟</h2>
+      <p>إذا القيم جاهزة وقت التعريف حطها بين <bdi dir="ltr"><code>{ }</code></bdi></p>
+
+      <div class="examples">
+        <article class="card">
+          <h3>الحجم والقيم معروفين</h3>
+          <pre dir="ltr"><code>int marks[3] = {80, 90, 75};</code></pre>
+          <p>حجزنا ثلاث خانات وحطينا قيمة بكل وحدة</p>
+        </article>
+        <article class="card">
+          <h3>الحجم من عدد القيم</h3>
+          <pre dir="ltr"><code>int marks[] = {80, 90, 75};</code></pre>
+          <p>المترجم بشوف ثلاث قيم فبحدد الحجم على إنه 3</p>
+        </article>
+        <article class="card">
+          <h3>تعبئة جزء من الأراي</h3>
+          <pre dir="ltr"><code>int marks[5] = {80, 90};</code></pre>
+          <p>أول خانتين بياخذوا 80 و90 ، والثلاث خانات الباقية بتصير صفر</p>
+        </article>
+        <article class="card">
+          <h3>تصفير كل الخانات</h3>
+          <pre dir="ltr"><code>int marks[5] = {};</code></pre>
+          <p>الخمس خانات بتبلش من صفر</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="chapter" id="indexing">
+      <h2>قراءة خانة وتعديلها</h2>
+      <p>رقم الخانة اسمه <bdi dir="ltr">index</bdi> ، والعد ببلش من صفر ، فإذا عندك خمس خانات آخر <bdi dir="ltr">index</bdi> هو 4</p>
+
+      <div class="memory">
+        <h3>اختار خانة وجرب تعدل قيمتها</h3>
+
+        <div id="cells" class="cells" dir="ltr" role="group" aria-label="خانات مصفوفة العلامات">
+          <button type="button" aria-pressed="true"><small>[0]</small><strong>80</strong></button>
+          <button type="button" aria-pressed="false"><small>[1]</small><strong>90</strong></button>
+          <button type="button" aria-pressed="false"><small>[2]</small><strong>75</strong></button>
+          <button type="button" aria-pressed="false"><small>[3]</small><strong>86</strong></button>
+          <button type="button" aria-pressed="false"><small>[4]</small><strong>94</strong></button>
+        </div>
+
+        <div class="operations">
+          <article class="card">
+            <h3>قراءة الخانة</h3>
+            <pre dir="ltr"><code id="read-code">cout &lt;&lt; marks[0];</code></pre>
+            <p>القيمة الحالية <output id="value" dir="ltr" aria-live="polite">80</output></p>
+          </article>
+
+          <span class="divider" aria-hidden="true"></span>
+
+          <article class="card">
+            <h3>تعديل الخانة</h3>
+            <pre dir="ltr"><code id="write-code">marks[0] = 99;</code></pre>
+            <button type="button" id="write" class="action">غيّر القيمة لـ 99</button>
+          </article>
+        </div>
+
+        <div class="memory-footer">
+          <button type="button" id="reset" class="action secondary">رجّع القيم الأصلية</button>
+          <p id="memory-status" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="errors">
+      <h2>تعريف صح وأخطاء شائعة</h2>
+
+      <div class="examples">
+        <article class="card correct">
+          <h3>حجم معروف من البداية</h3>
+          <pre dir="ltr"><code><span class="type">const int</span> size = 3;
+int marks[size] = {80, 90, 75};</code></pre>
+          <p>هون الحجم 3 ومعروف قبل تشغيل البرنامج</p>
+        </article>
+        <article class="card incorrect">
+          <h3>قيم أكثر من عدد الخانات</h3>
+          <pre dir="ltr"><code>int marks[2] = {80, 90, 75};</code></pre>
+          <p>ثلاث قيم ما بوسعوا بخانتين ، عشان هيك المترجم بعطيك خطأ</p>
+        </article>
+        <article class="card incorrect">
+          <h3>الحجم جاي من المستخدم</h3>
+          <pre dir="ltr"><code>int size;
+cin &gt;&gt; size;
+int marks[size];</code></pre>
+          <p>الأراي العادية بدها حجم معروف قبل التشغيل ، وهون ما بنعرف الرقم إلا لما المستخدم يدخله</p>
+        </article>
+        <article class="card incorrect">
+          <h3><bdi dir="ltr">index</bdi> برا حدود الأراي</h3>
+          <pre dir="ltr"><code>int marks[3] = {80, 90, 75};
+cout &lt;&lt; marks[3];</code></pre>
+          <p>آخر خانة رقمها 2 ، إذا قرأت الخانة 3 ممكن يطلع رقم غريب أو يوقف البرنامج ، ومش شرط تشوف رسالة خطأ</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="chapter" id="loops">
+      <h2>المرور على الخانات باستخدام <bdi dir="ltr">for</bdi></h2>
+      <p>بنبلش من صفر ، وبكل لفة بنزيد <bdi dir="ltr"><code>i</code></bdi> واحد ، وبنوقف قبل ما يساوي عدد الخانات</p>
+
+      <div class="terminal">
+        <div class="terminal-bar" dir="ltr">main.cpp</div>
+        <pre dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    <span class="type">const int</span> size = <span class="size">3</span>;
+    int marks[size] = {80, 90, 75};
+    int sum = 0;
+
+    for (int i = 0; i &lt; size; i++) {
+        sum += marks[i];
+    }
+
+    cout &lt;&lt; sum;
+    return 0;
+}</code></pre>
+      </div>
+
+      <p class="below">بكل لفة بنضيف علامة وحدة للمجموع ، وبعد آخر لفة الناتج <bdi dir="ltr"><code>245</code></bdi></p>
+
+      <details>
+        <summary>إدخال وطباعة وتعبئة ونسخ الخانات</summary>
+        <p>حط السطر اللي بناسب المطلوب جوّا الحلقة</p>
+
+        <div class="examples">
+          <article class="card">
+            <h3>إدخال قيمة</h3>
+            <pre dir="ltr"><code>cin &gt;&gt; marks[i];</code></pre>
+            <p>المستخدم بدخل قيمة للخانة الحالية</p>
+          </article>
+          <article class="card">
+            <h3>طباعة قيمة</h3>
+            <pre dir="ltr"><code>cout &lt;&lt; marks[i] &lt;&lt; ' ';</code></pre>
+            <p>المسافة بعد كل قيمة بتخلي الأرقام ما تلزق ببعض</p>
+          </article>
+          <article class="card">
+            <h3>تعبئة الأراي بأصفار</h3>
+            <pre dir="ltr"><code>marks[i] = 0;</code></pre>
+            <p>بكل لفة بنصفر خانة وحدة</p>
+          </article>
+          <article class="card">
+            <h3>نسخ قيمة لأراي ثانية</h3>
+            <pre dir="ltr"><code>copy[i] = marks[i];</code></pre>
+            <p>عرّف <bdi dir="ltr"><code>int copy[size];</code></bdi> قبل الحلقة وبعدها انسخ خانة خانة</p>
+          </article>
+        </div>
+      </details>
+
+      <details>
+        <summary>قلب ترتيب الخانات</summary>
+        <p>بنبدل الطرفين وبنقرّب عالنص ، و<bdi dir="ltr"><code>temp</code></bdi> بحفظ قيمة أول طرف لحد ما ننقلها</p>
+        <pre dir="ltr"><code>for (int i = 0; i &lt; size / 2; i++) {
+    int right = size - 1 - i;
+    int temp = marks[i];
+    marks[i] = marks[right];
+    marks[right] = temp;
+}</code></pre>
+      </details>
+    </section>
+
+    <section class="chapter" id="dimensions">
+      <h2>المصفوفة ثنائية الأبعاد</h2>
+      <p>الخانات هون مرتبة بصفوف وأعمدة ، أول <bdi dir="ltr">index</bdi> بحدد الصف والثاني بحدد العمود</p>
+
+      <div class="terminal">
+        <div class="terminal-bar" dir="ltr">main.cpp</div>
+        <pre dir="ltr"><code>int grades[2][3] = {
+    {80, 90, 75},
+    {65, 88, 92}
+};
+
+cout &lt;&lt; grades[1][2]; <span class="comment">// 92</span></code></pre>
+      </div>
+
+      <p class="below">القيمة 92 بالصف الثاني والعمود الثالث ، عشان هيك بنوصل إلها بـ <bdi dir="ltr"><code>grades[1][2]</code></bdi></p>
+
+      <details>
+        <summary>جمع قيم كل صف</summary>
+        <p>اللفة الخارجية بتختار الصف والداخلية بتمر عأعمدته ، والمجموع برجع صفر مع بداية كل صف</p>
+        <pre dir="ltr"><code>for (int row = 0; row &lt; 2; row++) {
+    int sum = 0;
+
+    for (int col = 0; col &lt; 3; col++) {
+        sum += grades[row][col];
+    }
+
+    cout &lt;&lt; sum &lt;&lt; '\n';
+}</code></pre>
+        <p>لو بدك تجمع كل عمود لحاله خلي لفة الأعمدة برا ولفة الصفوف جوّا</p>
+      </details>
+    </section>
+
+    <section class="chapter practice" id="practice" aria-labelledby="practice-title">
+      <div class="practice-head">
+        <div>
+          <h2 id="practice-title" tabindex="-1">تدريب على الـ <bdi dir="ltr">Array</bdi></h2>
+        </div>
+
+        <div class="score">
+          <p id="score-text" role="status">٠ من ١٠ صح</p>
+          <progress id="score-bar" value="0" max="10" aria-label="عدد الأجوبة الصح"></progress>
+        </div>
+      </div>
+
+      <div id="questions" class="questions"></div>
+      <button type="button" id="restart" class="action secondary" hidden>عيد التدريب</button>
+      <noscript>شغّل JavaScript بالمتصفح عشان تظهر الأسئلة</noscript>
+    </section>
+  </main>
+
+  <a id="back-top" class="back-top" href="#start" aria-label="اطلع لأول الصفحة" hidden>
+    <span aria-hidden="true">↑</span>
+  </a>
+</body>
+</html>
